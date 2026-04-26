@@ -17,19 +17,62 @@ end
 target 'MyApp' do
   config = use_native_modules!
 
+  # react-native-reanimated (drawer) is auto-linked via use_native_modules! — see Podfile.lock: RNReanimated
   use_react_native!(
     :path => config[:reactNativePath],
-    # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
   post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
-      config[:reactNativePath],
+      config[:reactNativePath],  # ✅ use local config, not $config
       :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
     )
+
+    installer.pods_project.build_configurations.each do |bc|
+      bc.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+      bc.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
+    end
+
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |bc|
+        bc.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++20'
+        bc.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
+        if target.name == 'fmt'
+          cpp_flags = Array(bc.build_settings['OTHER_CPLUSPLUSFLAGS'] || '$(inherited)')
+          cpp_flags += ['-std=c++20', '-DFMT_USE_CONSTEVAL=0']
+          bc.build_settings['OTHER_CPLUSPLUSFLAGS'] = cpp_flags.uniq
+
+          defines = Array(bc.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] || '$(inherited)')
+          defines += ['FMT_USE_CONSTEVAL=0']
+          bc.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = defines.uniq
+        end
+      end
+    end
+
+    fmt_inl_path = File.join(installer.sandbox.root.to_s, 'fmt/include/fmt/format-inl.h')
+    if File.exist?(fmt_inl_path)
+      File.chmod(0o644, fmt_inl_path)
+      fmt_inl_content = File.read(fmt_inl_path)
+      fmt_inl_replacements = {
+        'fmt::format_to(it, FMT_STRING("{}{}"), message, SEP);' =>
+          'fmt::format_to(it, fmt::runtime("{}{}"), message, SEP);',
+        'fmt::format_to(it, FMT_STRING("{}{}"), ERROR_STR, error_code);' =>
+          'fmt::format_to(it, fmt::runtime("{}{}"), ERROR_STR, error_code);',
+        'out = fmt::format_to(out, FMT_STRING("{:x}"), value);' =>
+          'out = fmt::format_to(out, fmt::runtime("{:x}"), value);',
+        'out = fmt::format_to(out, FMT_STRING("{:08x}"), value);' =>
+          'out = fmt::format_to(out, fmt::runtime("{:08x}"), value);',
+        'out = fmt::format_to(out, FMT_STRING("p{}"),' =>
+          'out = fmt::format_to(out, fmt::runtime("p{}"),'
+      }
+
+      fmt_inl_replacements.each do |old_value, new_value|
+        fmt_inl_content = fmt_inl_content.gsub(old_value, new_value)
+      end
+
+      File.write(fmt_inl_path, fmt_inl_content)
+    end
   end
 end

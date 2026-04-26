@@ -1,0 +1,20 @@
+{
+  "name": "@myorg/main-app",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.tsx",
+  "types": "src/index.tsx",
+  "dependencies": {
+    "@myorg/credit-cards": "file:../../modules/creditcards",
+    "@myorg/mutual-funds": "file:../../modules/mutual-funds",
+    "@myorg/shared-ui": "file:../../packages/shared-ui",
+    "@myorg/shared-utils": "file:../../packages/shared-utils",
+    "@react-navigation/drawer": "^7.5.8",
+    "@react-navigation/native": "^7.1.9",
+    "@react-navigation/native-stack": "^7.3.17",
+    "react": "19.1.0",
+    "react-native": "0.80.3",
+    "react-native-gesture-handler": "^2.28.0",
+    "react-native-safe-area-context": "^5.6.1"
+  }
+}

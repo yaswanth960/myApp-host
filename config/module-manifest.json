@@ -1,0 +1,26 @@
+{
+  "description": "Host (MyApp) lists feature modules under modules/ — each is its own git repo; default branch is main. Replace git.url with your remotes. bootstrap: clone only if the target path is missing (auto) or set BOOTSTRAP_MODULES=force. CI can use the same with GH_PAT for private repos.",
+  "version": 1,
+  "options": {
+    "defaultBootstrapMode": "auto",
+    "ciForce": false
+  },
+  "modules": [
+    {
+      "id": "mutual-funds",
+      "packagePath": "modules/mutual-funds",
+      "git": {
+        "url": "https://github.com/your-org/mutual-funds.git",
+        "ref": "main"
+      }
+    },
+    {
+      "id": "credit-cards",
+      "packagePath": "modules/creditcards",
+      "git": {
+        "url": "https://github.com/your-org/creditcards.git",
+        "ref": "main"
+      }
+    }
+  ]
+}

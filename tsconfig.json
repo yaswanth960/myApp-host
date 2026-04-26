@@ -1,3 +1,30 @@
 {
-  "extends": "@react-native/typescript-config"
+  "extends": "@react-native/typescript-config",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@myorg/main-app": [
+        "apps/main-app/src"
+      ],
+      "@myorg/mutual-funds": [
+        "modules/mutual-funds/src"
+      ],
+      "@myorg/credit-cards": [
+        "modules/creditcards/src"
+      ],
+      "@myorg/shared-ui": [
+        "packages/shared-ui/src"
+      ],
+      "@myorg/shared-utils": [
+        "packages/shared-utils/src"
+      ]
+    }
+  },
+  "include": [
+    "App.tsx",
+    "index.js",
+    "apps/**/*",
+    "packages/**/*",
+    "modules/**/*"
+  ]
 }

@@ -1,0 +1,6 @@
+# When MyApp is the git root, register each module (replace URLs):
+#   git submodule add https://github.com/your-org/creditcards.git modules/creditcards
+#   git submodule add https://github.com/your-org/mutual-funds.git modules/mutual-funds
+# Then: git config -f .gitmodules submodule.modules/creditcards.branch main
+#       git config -f .gitmodules submodule.modules/mutual-funds.branch main
+# Clone for teammates: git clone --recurse-submodules <myapp-url>
