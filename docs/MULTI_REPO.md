@@ -44,3 +44,5 @@ The host app (`apps/main-app` + `android/`, `ios/`, `metro`, root `package.json`
 14. If a module adds **new native** dependencies (CocoaPods, Gradle), the **host** `ios/` and `android/` and `Podfile` / Gradle must be updated in a **host** PR; document this in the module’s README so teams don’t break integration.
 
 This flow matches “independent release lines + clear ownership + integration only at host build” — the **glue** is the manifest, `bootstrap-modules.mjs`, and CI ordering (bootstrap **before** `npm ci`).
+
+<!-- hello -->

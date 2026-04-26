@@ -8,6 +8,7 @@
     "modules/*"
   ],
   "scripts": {
+    "postinstall": "node scripts/apply-hermes-inspector-patch.cjs && node scripts/apply-reanimated-legacy-chrome-patch.cjs",
     "android": "react-native run-android",
     "ios": "react-native run-ios",
     "bootstrap:modules": "node scripts/bootstrap-modules.mjs",
