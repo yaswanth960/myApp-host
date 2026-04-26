@@ -45,4 +45,4 @@ The host app (`apps/main-app` + `android/`, `ios/`, `metro`, root `package.json`
 
 This flow matches “independent release lines + clear ownership + integration only at host build” — the **glue** is the manifest, `bootstrap-modules.mjs`, and CI ordering (bootstrap **before** `npm ci`).
 
-<!-- hello -->
+hello
